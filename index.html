@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080817">
+  <title>PARSA YOUSEFI</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: #f4f1ff;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #090817;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .space-background {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        linear-gradient(rgba(5, 5, 18, 0.58), rgba(8, 6, 25, 0.68)),
+        url("IMAGE/galaxy.jpg") center center / cover no-repeat;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 75% 18%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 44% 47%, #fff 50%, transparent 60%),
+        radial-gradient(2px 2px at 88% 72%, #fff 50%, transparent 60%),
+        radial-gradient(1px 1px at 23% 84%, #fff 50%, transparent 60%);
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      border-bottom: 1px solid rgba(220, 215, 255, 0.16);
+      background: rgba(8, 7, 22, 0.88);
+      backdrop-filter: blur(12px);
+    }
+
+    nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: #f5f3ff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: #7ce7ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      color: #d1cde0;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: #7ce7ff;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: grid;
+      align-items: center;
+      padding: 90px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      color: #7ce7ff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+    }
+
+    h1 {
+      margin: 18px 0;
+      font-size: clamp(3.5rem, 10vw, 6.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.06em;
+      text-shadow: 0 0 35px rgba(174, 130, 255, 0.25);
+    }
+
+    .first-name {
+      color: #f5f3ff;
+    }
+
+    .last-name {
+      color: #7ce7ff;
+    }
+
+    .intro {
+      color: #e0ddec;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border: 1px solid rgba(225, 218, 255, 0.25);
+      border-radius: 11px;
+      color: #f7f5ff;
+      background: rgba(15, 13, 32, 0.68);
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(153, 110, 255, 0.25);
+    }
+
+    .button.primary {
+      color: #111329;
+      border: 0;
+      background: linear-gradient(110deg, #72e5f6, #bd83ff);
+    }
+
+    section {
+      padding: 65px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .section-title {
+      margin: 0 0 26px;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .achievement {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      background: rgba(17, 16, 34, 0.92);
+      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .achievement:hover {
+      transform: translateY(-5px);
+      border-color: #7ce7ff;
+    }
+
+    .achievement img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .about-card {
+      padding: 20px 24px;
+      border: 1px solid rgba(220, 215, 255, 0.2);
+      border-radius: 16px;
+      color: #d1cde0;
+      line-height: 1.8;
+      background: rgba(18, 15, 36, 0.88);
+    }
+
+    .about-card p {
+      margin: 4px 0;
+    }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .social-card {
+      flex: 1 1 230px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      background: rgba(16, 15, 34, 0.9);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .social-card:hover {
+      transform: translateY(-3px);
+      border-color: #7ce7ff;
+    }
+
+    .social-card span {
+      display: block;
+      margin-bottom: 8px;
+      color: #bbb6d0;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+    }
+
+    .social-card strong {
+      font-size: 1.1rem;
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #bbb6d0;
+      font-size: 0.88rem;
+      background: rgba(8, 7, 22, 0.65);
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: 90%;
+      }
+
+      .nav-links {
+        gap: 13px;
+        font-size: 0.78rem;
+      }
+
+      .brand {
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        min-height: 530px;
+        padding: 75px 0;
+      }
+
+      .achievements {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="space-background" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <nav class="container">
+      <a class="brand" href="#home">PARSA <span>YOUSEFI</span></a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#socials">Socials</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">GAMER · CREATOR · COMPETITOR</span>
+
+          <h1>
+            <span class="first-name">PARSA</span><br>
+            <span class="last-name">YOUSEFI</span>
+          </h1>
+
+          <p class="intro">Welcome to My World of Gaming.</p>
+
+          <div class="buttons">
+            <a class="button primary" href="#achievements">View Achievements</a>
+            <a class="button" href="#socials">Find Me Online</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container">
+        <h2 class="section-title">Achievements</h2>
+
+        <div class="achievements">
+          <article class="achievement">
+            <img src="IMAGE/achievement-1.jpg" alt="Achievement photo 1">
+          </article>
+
+          <article class="achievement">
+            <img src="IMAGE/achievement-2.jpg" alt="Achievement photo 2">
+          </article>
+
+          <article class="achievement">
+            <img src="IMAGE/achievement-3.jpg" alt="Achievement photo 3">
+          </article>
+
+          <article class="achievement">
+            <img src="IMAGE/achievement-4.jpg" alt="Achievement photo 4">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-card">
+          <p>Born in Tehran, Iran</p>
+          <p>November 23, 2007</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="socials">
+      <div class="container">
+        <h2 class="section-title">Find Me Online</h2>
+
+        <div class="socials">
+          <a class="social-card"
+             href="https://www.instagram.com/iPARSAYT/"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span>INSTAGRAM</span>
+            <strong>@iPARSAYT</strong>
+          </a>
+
+          <a class="social-card"
+             href="https://www.youtube.com/@NovaDNS"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span>YOUTUBE</span>
+            <strong>NovaDNS</strong>
+          </a>
+
+          <a class="social-card"
+             href="https://t.me/PARSAYOUSEFI10"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span>TELEGRAM</span>
+            <strong>@PARSAYOUSEFI10</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2027 PARSA YOUSEFI</span>
+    </div>
+  </footer>
+</body>
+</html>
